@@ -83,6 +83,7 @@ footer{background:#0a2f3f;color:#cfe0e6;padding:34px 0;font-size:14px}
 footer a{color:#fff}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .hide{display:none!important}
+.mapli{display:block!important}.mapwrap{border:1px solid var(--ln);border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#eef3f1}.mapwrap iframe{border:0;width:100%;height:100%;display:block}
 .hero .wrap.tech{display:block;margin-top:38px}.techcard{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:20px 22px}.techcard .ic{flex:0 0 auto;background:rgba(255,255,255,.14)}.techcard h3{margin:0 0 6px;font-size:20px;color:var(--sun)}.techcard p{margin:0 0 12px;opacity:.95;line-height:1.6}.techcard .chips{display:flex;flex-wrap:wrap;gap:8px}.techcard .chips span{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:14px}@media(max-width:560px){.techcard{flex-direction:column}}
 .langs{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.langs button{border:0;background:#fff;padding:8px 11px;font:inherit;font-size:14px;color:var(--mu);cursor:pointer}.langs button+button{border-left:1px solid var(--ln)}.langs button.on{background:var(--b);color:#fff;font-weight:600}
 .langs .ls{display:none}
@@ -317,6 +318,7 @@ nav.tabs a.on{color:var(--b);border-bottom-color:var(--sun);font-weight:700}
 <li class="js-wa-li"><span class="ic">💬</span><div><b>WhatsApp</b><br/><a class="js-wa-txt" href="#" rel="noopener" target="_blank"></a></div></li>
 <li class="js-mail-li"><span class="ic">✉️</span><div data-k="k115"><b>ईमेल</b><br/><a class="js-mail" href="#"></a></div></li>
 <li class="js-addr-li"><span class="ic">📍</span><div data-k="k116"><b>पता</b><br/><span class="js-addr"></span><br/><a class="js-map" href="#" rel="noopener" target="_blank">Google Maps पर देखें</a></div></li>
+<li class="mapli"><div class="mapwrap"><iframe class="js-mapbox" title="Google Maps – Mahalaxmi Green Power" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></li>
 <li class="js-area-li"><span class="ic">🗺️</span><div data-k="k117"><b>सेवा क्षेत्र</b><br/><span class="js-area"></span></div></li>
 </ul>
 </div>
@@ -352,7 +354,9 @@ const SITE={
   whatsapp: "8411946020",               // number that receives enquiries
   email:    "mail2mgp@gmail.com",
   address:  "SY 72, Toranpada, Near ROB, Vangaon, Taluka Dahanu, District Palghar, Maharashtra - 401103",
-  mapLink:  "https://maps.app.goo.gl/R23NzLpzgJ5Vx2sW7",                         // optional: paste the Google Maps share link of the office
+  mapLink:  "https://maps.app.goo.gl/R23NzLpzgJ5Vx2sW7",
+  mapLat:   "19.876013",
+  mapLng:   "72.767235",                         // optional: paste the Google Maps share link of the office
   areas:    ""                          // e.g. "Vangaon, Dahanu, Palghar, Boisar and nearby"
 };
 /* ===================================================================== */
@@ -405,7 +409,9 @@ function fillContact(){
  show('.js-wa-li',!!wa);Q('.js-wa-txt').forEach(a=>{a.textContent='+91 '+wa;a.href=waUrl('')});
  show('.js-mail-li',!!SITE.email);Q('.js-mail').forEach(a=>{a.textContent=SITE.email;a.href='mailto:'+SITE.email});
  show('.js-addr-li',!!SITE.address);Q('.js-addr').forEach(e=>e.textContent=SITE.address);
- Q('.js-map').forEach(a=>{const u=SITE.mapLink||(SITE.address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Mahalaxmi Green Power, '+SITE.address):'');if(u)a.href=u;else a.classList.add('hide')});
+ const geo=SITE.mapLat&&SITE.mapLng?SITE.mapLat+','+SITE.mapLng:'';
+ Q('.js-mapbox').forEach(f=>{if(geo){if(!f.src)f.src='https://maps.google.com/maps?q='+geo+'&z=16&output=embed'}else f.parentNode.classList.add('hide')});
+ Q('.js-map').forEach(a=>{const u=(geo&&'https://www.google.com/maps/search/?api=1&query='+geo)||SITE.mapLink||(SITE.address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Mahalaxmi Green Power, '+SITE.address):'');if(u)a.href=u;else a.classList.add('hide')});
  show('.js-area-li',!!SITE.areas);Q('.js-area').forEach(e=>e.textContent=SITE.areas);
  const cp=LANG==='en'?'Harsh Kumar':SITE.contact;
  Q('.js-foot').forEach(e=>e.textContent=[cp&&(L[LANG].contact+cp),SITE.address,SITE.phone&&('Ph: '+SITE.phone),SITE.email].filter(Boolean).join(' · '))}
